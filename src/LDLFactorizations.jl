@@ -885,6 +885,7 @@ Base.size(LDL::LDLFactorization) = (LDL.n, LDL.n)
 SparseArrays.nnz(LDL::LDLFactorization) = length(LDL.Lx) + length(LDL.d)
 
 # user-friendly factors
+# TODO: permute and return UnitLowerTriangular()
 Base.getproperty(LDL::LDLFactorization, prop::Val{:L}) = SparseMatrixCSC(LDL.n, LDL.n, LDL.Lp, LDL.Li, LDL.Lx)
 Base.getproperty(LDL::LDLFactorization, prop::Val{:D}) = Diagonal(LDL.d)
 Base.getproperty(LDL::LDLFactorization, prop::Val{Sym}) where {Sym} = getfield(LDL, Sym)
